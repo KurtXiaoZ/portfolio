@@ -1,9 +1,27 @@
 import Image from 'next/image';
 
-const PLACEHOLDER_COLUMNS = {
-  left: ['aspect-[3/4]', 'aspect-[16/10]', 'aspect-[4/3]'],
-  right: ['aspect-[16/10]', 'aspect-[3/4]', 'aspect-[4/3]'],
-} as const;
+import { GALLERY_IMAGES, type GalleryWidgetSize } from './gallery-images';
+
+const GRID_COLUMNS = 4;
+const GRID_GAP = 2.5;
+const GRID_ROW_HEIGHT = 0.5;
+const WIDGET_SIZES: Record<
+  GalleryWidgetSize,
+  { columns: number; sizes: string }
+> = {
+  small: {
+    columns: 1,
+    sizes: '(max-width: 760px) 25vw, (max-width: 1664px) 12.5vw, 192px',
+  },
+  medium: {
+    columns: 2,
+    sizes: '(max-width: 760px) 50vw, (max-width: 1664px) 25vw, 384px',
+  },
+  large: {
+    columns: 4,
+    sizes: '(max-width: 760px) 100vw, (max-width: 1664px) 50vw, 768px',
+  },
+};
 
 export function GalleryPanel() {
   // The Work carousel's three visible cards span about 710px at rest.
@@ -12,43 +30,53 @@ export function GalleryPanel() {
       aria-label="Gallery"
       className="h-full max-h-[710px] w-full self-center overflow-y-auto px-8 max-[560px]:px-6"
     >
-      <div className="mx-auto grid w-full max-w-3xl grid-cols-2 items-start gap-4">
-        {Object.entries(PLACEHOLDER_COLUMNS).map(([column, aspectRatios]) => (
-          <div className="grid gap-4" key={column}>
-            {column === 'left' ? (
-              <picture>
-                <source
-                  media="(prefers-reduced-motion: reduce)"
-                  srcSet="/images/gallery/payment-method-carousel.png"
-                />
+      <div className="@container mx-auto w-full max-w-3xl">
+        <div
+          className="grid grid-flow-dense"
+          style={{
+            columnGap: `${GRID_GAP}cqw`,
+            gridAutoRows: `${GRID_ROW_HEIGHT}cqw`,
+            gridTemplateColumns: `repeat(${GRID_COLUMNS}, minmax(0, 1fr))`,
+          }}
+        >
+          {GALLERY_IMAGES.map(({ alt, file, height, size, still, width }) => {
+            const widget = WIDGET_SIZES[size];
+            const tileWidth =
+              (100 * widget.columns -
+                GRID_GAP * (GRID_COLUMNS - widget.columns)) /
+              GRID_COLUMNS;
+            // Reserve the image height and a gutter in container-relative grid rows.
+            const rows = Math.ceil(
+              ((tileWidth * height) / width + GRID_GAP) / GRID_ROW_HEIGHT,
+            );
+
+            return (
+              <picture
+                key={file}
+                style={{
+                  gridColumnEnd: `span ${widget.columns}`,
+                  gridRowEnd: `span ${rows}`,
+                }}
+              >
+                {still && (
+                  <source
+                    media="(prefers-reduced-motion: reduce)"
+                    srcSet={`/images/gallery/${still}`}
+                  />
+                )}
                 <Image
-                  alt="PayPal checkout payment options in a horizontal carousel"
+                  alt={alt}
                   className="h-auto w-full rounded-2xl"
-                  height={276}
-                  src="/images/gallery/payment-method-carousel.gif"
-                  unoptimized
-                  width={860}
+                  height={height}
+                  sizes={still ? undefined : widget.sizes}
+                  src={`/images/gallery/${file}`}
+                  unoptimized={Boolean(still)}
+                  width={width}
                 />
               </picture>
-            ) : (
-              <Image
-                alt="PayPal Everywhere launch visual showing debit card management, automatic reload, and contactless payment"
-                className="h-auto w-full rounded-2xl"
-                height={680}
-                sizes="(max-width: 760px) 50vw, (max-width: 1664px) 25vw, 376px"
-                src="/images/gallery/paypal-everywhere-launch.png"
-                width={1200}
-              />
-            )}
-            {aspectRatios.map((aspectRatio) => (
-              <div
-                aria-hidden="true"
-                className={`${aspectRatio} rounded-2xl bg-[#dedfd8] dark:bg-[#292b27]`}
-                key={aspectRatio}
-              />
-            ))}
-          </div>
-        ))}
+            );
+          })}
+        </div>
       </div>
     </section>
   );

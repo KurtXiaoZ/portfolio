@@ -1,6 +1,7 @@
 # Gallery Media Plan
 
-Status: planning. No gallery assets have been selected yet.
+Status: the Gallery uses selected checkout, product, and engineering visuals
+from the Portfolio media file in Figma.
 
 Follow the [gallery product brief](../docs/product/pages/gallery.md): curate a
 broader visual survey of the work rather than duplicating the case-study index.
@@ -18,8 +19,15 @@ good gallery image.
 
 ## Selection
 
-No selections yet. For each chosen item, record its project spec, original file,
-proposed crop, caption, alt text, related case study, and intended position.
+The current selection draws from [Gallery thumbnails](https://www.figma.com/design/QwHCDDOuBUWnHbsN3GDyeI/Untitled?node-id=124-2)
+and [Gallery — new page assets](https://www.figma.com/design/QwHCDDOuBUWnHbsN3GDyeI/Untitled?node-id=134-2).
+Finished assets live in [the public gallery directory](../public/images/gallery/).
+The [gallery image list](../components/gallery-panel/gallery-images.ts) records
+tile order, widget size, alt text, and reduced-motion stills. Use the width of
+the full-size Figma frame to assign the widget size. A width up to 1,200 px is
+small, a width of 2,800 px or more is large, and widths in between are medium.
+The website maps these to quarter-, half-, and full-width tiles and preserves
+each image's original aspect ratio.
 
 ## Open Decisions
 
