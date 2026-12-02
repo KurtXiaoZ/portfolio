@@ -147,15 +147,9 @@ function CarouselCard({
     if (videos.length === 0) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const darkMode = window.matchMedia('(prefers-color-scheme: dark)');
-
     function updatePlayback() {
       for (const video of videos) {
-        const colorScheme = video.dataset.colorScheme;
-        const matchesTheme =
-          !colorScheme || colorScheme === (darkMode.matches ? 'dark' : 'light');
-
-        if (isActive && !compact && !reducedMotion.matches && matchesTheme) {
+        if (isActive && !compact && !reducedMotion.matches) {
           // Reuse the mounted video and its currentTime when it returns to center.
           // A rapid selection change may interrupt play(), which is harmless.
           void video.play().catch(() => {});
@@ -167,11 +161,9 @@ function CarouselCard({
 
     updatePlayback();
     reducedMotion.addEventListener('change', updatePlayback);
-    darkMode.addEventListener('change', updatePlayback);
 
     return () => {
       reducedMotion.removeEventListener('change', updatePlayback);
-      darkMode.removeEventListener('change', updatePlayback);
       for (const video of videos) video.pause();
     };
   }, [compact, isActive, scope]);

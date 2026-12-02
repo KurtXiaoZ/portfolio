@@ -37,11 +37,9 @@ preserves their playback position too.
 
 `CaseStudyCard` separates metadata compaction from `showCompactCover`. Adjacent
 Home cards collapse their metadata while keeping the same animated cover;
-the compact case-study layout continues to use static covers. Playback pauses
-for reduced motion and for the inactive color-scheme variant. The Feature Flag
-and Developer Toolbar carousel animations use MP4 derivatives of their original
-GIFs so every thumbnail supports pause and resume. Source GIFs remain available
-in the media assets.
+the compact case-study layout continues to use static covers. Reduced-motion
+views also show the matching posters. All five carousel animations use MP4
+copies of their Figma GIF previews so each thumbnail supports pause and resume.
 
 The upper card hinges around its bottom edge. The lower card hinges around its top edge. This makes the edge nearest the active card act as the physical connection between positions. The rotating card uses a perspective of `1100px` and hides its back face.
 

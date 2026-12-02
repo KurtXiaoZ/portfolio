@@ -36,18 +36,17 @@ Nothing under `media/` is intended to be served by the website.
 
 ## Thumbnail Plan
 
-All five case studies have thumbnails integrated into the homepage carousel.
-Atomic Events, checkout performance, and the embedded BNPL platform use video;
-the developer toolbar and feature flag platform use animated images with still
-fallbacks. An existing file does not imply that it has been reviewed for publication.
+All five case studies use their current thumbnail artwork from Figma. The
+homepage carousel plays the exported animations as MP4 loops. It uses the
+matching posters before playback, in compact mode, and for reduced motion.
 
-| Case study             | Proposed focal point                                  | Initial format                      | Spec                                                            |
-| ---------------------- | ----------------------------------------------------- | ----------------------------------- | --------------------------------------------------------------- |
-| Checkout performance   | Checkout becoming usable as content loads             | Video + poster; integrated          | [Checkout latency](projects/checkout-latency-reduction/spec.md) |
-| Feature Flag Platform  | Checkout payment-button experiment treatments         | Animated GIF + still; integrated    | [Feature flags](projects/feature-flag-system/spec.md)           |
-| Developer toolbar      | A real toolbar panel beside checkout                  | Still first; optional clip          | [Developer toolbar](projects/developer-toolbar/spec.md)         |
-| Interaction telemetry  | Checkout alongside an abstract circular state machine | Accepted video + poster; integrated | [Atomic Events](projects/atomic-events/spec.md)                 |
-| Embedded BNPL platform | Checkout launching an embedded application            | Video + poster; integrated          | [BNPL platform](projects/bnpl-platform/spec.md)                 |
+| Case study             | Proposed focal point                                   | Initial format | Spec                                                            |
+| ---------------------- | ------------------------------------------------------ | -------------- | --------------------------------------------------------------- |
+| Checkout performance   | Cart to payment with progressive loading               | MP4 + poster   | [Checkout latency](projects/checkout-latency-reduction/spec.md) |
+| Feature Flag Platform  | A flag branching into Control and Compact treatments   | MP4 + poster   | [Feature flags](projects/feature-flag-system/spec.md)           |
+| Developer toolbar      | The toolbar dock and its debugging panels              | MP4 + poster   | [Developer toolbar](projects/developer-toolbar/spec.md)         |
+| Interaction telemetry  | Click, navigation, and render events in a common model | MP4 + poster   | [Atomic Events](projects/atomic-events/spec.md)                 |
+| Embedded BNPL platform | An embedded Pay Later application opening in checkout  | MP4 + poster   | [BNPL platform](projects/bnpl-platform/spec.md)                 |
 
 ### Shared thumbnail direction
 
