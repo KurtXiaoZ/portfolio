@@ -1,7 +1,7 @@
 # Gallery Media Plan
 
-Status: the Gallery uses selected checkout, product, and engineering visuals
-from the Portfolio media file in Figma.
+Status: the Gallery uses all 20 visuals in the layout frames from the Portfolio
+media file in Figma.
 
 Follow the [gallery product brief](../docs/product/pages/gallery.md): curate a
 broader visual survey of the work rather than duplicating the case-study index.
@@ -23,11 +23,16 @@ The current selection draws from [Gallery thumbnails](https://www.figma.com/desi
 and [Gallery — new page assets](https://www.figma.com/design/QwHCDDOuBUWnHbsN3GDyeI/Untitled?node-id=134-2).
 Finished assets live in [the public gallery directory](../public/images/gallery/).
 The [gallery image list](../components/gallery-panel/gallery-images.ts) records
-tile order, widget size, alt text, and reduced-motion stills. Use the width of
-the full-size Figma frame to assign the widget size. A width up to 1,200 px is
-small, a width of 2,800 px or more is large, and widths in between are medium.
-The website maps these to quarter-, half-, and full-width tiles and preserves
-each image's original aspect ratio.
+tile order, alt text, and reduced-motion stills. The [Gallery layout and widget
+sizing frames](https://www.figma.com/design/QwHCDDOuBUWnHbsN3GDyeI/Untitled?node-id=170-18)
+define the responsive sizing. The site places the BNPL checkout availability
+dashboard below the two columns. At the 1,512 px desktop reference, full-width
+tiles are 692 px, column tiles are 338 px, and the UK Pay in 30 and PayPal Credit
+Card tiles are centered in their column at 320 px. At the 390 px mobile
+reference, full-width tiles are 342 px and all column tiles are 163 px. Tiles
+preserve their aspect ratios with a minimum gap of 16 px. The site swaps the
+PayPal Credit Card and PAL investigation tiles and distributes extra space
+between tiles in the shorter column so the two columns end together.
 
 ## Open Decisions
 
