@@ -12,6 +12,8 @@ const COLUMN_IMAGE_SIZES =
 const PHONE_IMAGE_SIZES =
   '(max-width: 560px) calc(50vw - 32px), (max-width: 760px) calc(50vw - 40px), (max-width: 1440px) calc(25vw - 40px), 320px';
 const AUTO_SCROLL_PIXELS_PER_SECOND = 18;
+const AUTO_SCROLL_RAMP_MS = 400;
+const NATIVE_SCROLL_IDLE_MS = 100;
 const SCROLL_KEYS = [
   'ArrowUp',
   'ArrowDown',
@@ -172,12 +174,21 @@ export function GalleryPanel() {
     let previousTime: number | undefined;
     let fractionalPixels = 0;
     let manuallyScrolling = false;
+    let rampTime = 0;
+    let lastNativeScrollTime = -Infinity;
 
     const advance = (time: number) => {
-      if (previousTime !== undefined && !before.hidden) {
+      if (
+        previousTime !== undefined &&
+        !before.hidden &&
+        time - lastNativeScrollTime >= NATIVE_SCROLL_IDLE_MS
+      ) {
         // Cap elapsed time so returning to a backgrounded tab can't cause a jump.
         const elapsed = Math.min(time - previousTime, 50);
-        fractionalPixels += (elapsed * AUTO_SCROLL_PIXELS_PER_SECOND) / 1000;
+        rampTime = Math.min(rampTime + elapsed, AUTO_SCROLL_RAMP_MS);
+        const speed =
+          AUTO_SCROLL_PIXELS_PER_SECOND * (rampTime / AUTO_SCROLL_RAMP_MS);
+        fractionalPixels += (elapsed * speed) / 1000;
         const pixels = Math.floor(fractionalPixels);
         if (pixels > 0) {
           const previousScrollTop = pane.scrollTop;
@@ -194,7 +205,9 @@ export function GalleryPanel() {
     const syncMotion = () => {
       cancelAnimationFrame(frame);
       previousTime = undefined;
+      rampTime = 0;
       if (!reducedMotion.matches && !manuallyScrolling) {
+        track.style.transform = 'translate3d(0, 0, 0)';
         frame = requestAnimationFrame(advance);
       } else {
         pane.scrollTop += fractionalPixels;
@@ -226,6 +239,11 @@ export function GalleryPanel() {
       if (SCROLL_KEYS.includes(event.key)) enterManualScroll();
     };
 
+    const trackNativeScroll = () => {
+      // Once the ramp starts, scroll events can come from our own frame updates.
+      if (rampTime === 0) lastNativeScrollTime = performance.now();
+    };
+
     const resumeAutoScroll = () => {
       if (!manuallyScrolling || hasScrollInteraction()) return;
       manuallyScrolling = false;
@@ -234,6 +252,7 @@ export function GalleryPanel() {
 
     syncMotion();
     reducedMotion.addEventListener('change', syncMotion);
+    pane.addEventListener('scroll', trackNativeScroll, { passive: true });
     pane.addEventListener('wheel', handleWheel, { passive: true });
     pane.addEventListener('keydown', handleKey, true);
     pane.addEventListener('mouseleave', resumeAutoScroll);
@@ -242,6 +261,7 @@ export function GalleryPanel() {
     return () => {
       cancelAnimationFrame(frame);
       reducedMotion.removeEventListener('change', syncMotion);
+      pane.removeEventListener('scroll', trackNativeScroll);
       pane.removeEventListener('wheel', handleWheel);
       pane.removeEventListener('keydown', handleKey, true);
       pane.removeEventListener('mouseleave', resumeAutoScroll);
