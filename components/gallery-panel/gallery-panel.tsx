@@ -86,6 +86,7 @@ function GalleryGrid() {
 
 export function GalleryPanel() {
   const paneRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const beforeRef = useRef<HTMLDivElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
   const afterRef = useRef<HTMLDivElement>(null);
@@ -162,7 +163,9 @@ export function GalleryPanel() {
 
   useEffect(() => {
     const pane = paneRef.current;
-    if (!pane) return;
+    const track = trackRef.current;
+    const before = beforeRef.current;
+    if (!pane || !track || !before) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame: number;
@@ -171,15 +174,18 @@ export function GalleryPanel() {
     let manuallyScrolling = false;
 
     const advance = (time: number) => {
-      if (previousTime !== undefined) {
+      if (previousTime !== undefined && !before.hidden) {
         // Cap elapsed time so returning to a backgrounded tab can't cause a jump.
         const elapsed = Math.min(time - previousTime, 50);
         fractionalPixels += (elapsed * AUTO_SCROLL_PIXELS_PER_SECOND) / 1000;
         const pixels = Math.floor(fractionalPixels);
         if (pixels > 0) {
-          fractionalPixels -= pixels;
-          pane.scrollTop += pixels;
+          const previousScrollTop = pane.scrollTop;
+          pane.scrollTop = previousScrollTop + pixels;
+          fractionalPixels -= pane.scrollTop - previousScrollTop;
         }
+        // Paint the remainder on every frame between native scroll steps.
+        track.style.transform = `translate3d(0, ${-fractionalPixels}px, 0)`;
       }
       previousTime = time;
       frame = requestAnimationFrame(advance);
@@ -190,6 +196,10 @@ export function GalleryPanel() {
       previousTime = undefined;
       if (!reducedMotion.matches && !manuallyScrolling) {
         frame = requestAnimationFrame(advance);
+      } else {
+        pane.scrollTop += fractionalPixels;
+        fractionalPixels = 0;
+        track.style.removeProperty('transform');
       }
     };
 
@@ -225,7 +235,7 @@ export function GalleryPanel() {
     syncMotion();
     reducedMotion.addEventListener('change', syncMotion);
     pane.addEventListener('wheel', handleWheel, { passive: true });
-    pane.addEventListener('keydown', handleKey);
+    pane.addEventListener('keydown', handleKey, true);
     pane.addEventListener('mouseleave', resumeAutoScroll);
     pane.addEventListener('blur', resumeAutoScroll);
 
@@ -233,9 +243,10 @@ export function GalleryPanel() {
       cancelAnimationFrame(frame);
       reducedMotion.removeEventListener('change', syncMotion);
       pane.removeEventListener('wheel', handleWheel);
-      pane.removeEventListener('keydown', handleKey);
+      pane.removeEventListener('keydown', handleKey, true);
       pane.removeEventListener('mouseleave', resumeAutoScroll);
       pane.removeEventListener('blur', resumeAutoScroll);
+      track.style.removeProperty('transform');
     };
   }, []);
 
@@ -247,7 +258,7 @@ export function GalleryPanel() {
       ref={paneRef}
       tabIndex={0}
     >
-      <div className="grid gap-4">
+      <div className="grid gap-4" ref={trackRef}>
         <div aria-hidden="true" hidden inert ref={beforeRef}>
           <GalleryGrid />
         </div>
