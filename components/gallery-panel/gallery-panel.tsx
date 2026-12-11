@@ -1,4 +1,7 @@
+'use client';
+
 import Image from 'next/image';
+import { useLayoutEffect, useRef } from 'react';
 
 import { GALLERY_IMAGES, type GalleryImage } from './gallery-images';
 
@@ -40,48 +43,131 @@ function GalleryTile({ image, sizes }: { image: GalleryImage; sizes: string }) {
   );
 }
 
+function GalleryGrid() {
+  return (
+    <div className="mx-auto grid w-full max-w-3xl gap-4">
+      {GALLERY_IMAGES.top.map((image) => (
+        <GalleryTile image={image} key={image.file} sizes={FULL_IMAGE_SIZES} />
+      ))}
+      <div className="grid grid-cols-2 gap-4">
+        {(['left', 'right'] as const).map((column) => (
+          <div
+            className="grid auto-rows-max content-between gap-4"
+            key={column}
+          >
+            {GALLERY_IMAGES[column].map((image) => (
+              <GalleryTile
+                image={image}
+                key={image.file}
+                sizes={
+                  image.narrowOnDesktop ? PHONE_IMAGE_SIZES : COLUMN_IMAGE_SIZES
+                }
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+      {GALLERY_IMAGES.bottom.map((image) => (
+        <GalleryTile image={image} key={image.file} sizes={FULL_IMAGE_SIZES} />
+      ))}
+    </div>
+  );
+}
+
 export function GalleryPanel() {
+  const paneRef = useRef<HTMLElement>(null);
+  const beforeRef = useRef<HTMLDivElement>(null);
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const afterRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const pane = paneRef.current;
+    const before = beforeRef.current;
+    const gallery = galleryRef.current;
+    const after = afterRef.current;
+    if (!pane || !before || !gallery || !after) return;
+
+    let cycleHeight = 0;
+    const scrollTo = (top: number) =>
+      pane.scrollTo({ top, behavior: 'instant' });
+
+    const measureCycle = () => {
+      const scrollTop = pane.scrollTop;
+      const galleryHeight = gallery.getBoundingClientRect().height;
+      const canLoop = galleryHeight > pane.clientHeight;
+      before.hidden = !canLoop;
+      after.hidden = !canLoop;
+
+      // The distance between copies includes the regular gap between tiles.
+      const nextHeight = canLoop
+        ? gallery.getBoundingClientRect().top -
+          before.getBoundingClientRect().top
+        : 0;
+      if (nextHeight === cycleHeight) return;
+
+      const progress = cycleHeight > 0 ? scrollTop / cycleHeight : 1;
+      cycleHeight = nextHeight;
+      scrollTo(cycleHeight * progress);
+    };
+
+    const wrapScroll = () => {
+      if (cycleHeight === 0) return;
+
+      // Move by one identical copy so the same tiles stay under the viewport.
+      const { scrollTop } = pane;
+      if (scrollTop < cycleHeight - 1) scrollTo(scrollTop + cycleHeight);
+      else if (scrollTop >= 2 * cycleHeight) scrollTo(scrollTop - cycleHeight);
+    };
+
+    const jumpToEdge = (event: KeyboardEvent) => {
+      if (cycleHeight === 0 || event.target !== pane) return;
+      if (event.key === 'Home' || event.key === 'End') {
+        event.preventDefault();
+        scrollTo(
+          event.key === 'Home'
+            ? cycleHeight
+            : cycleHeight +
+                gallery.getBoundingClientRect().height -
+                pane.clientHeight,
+        );
+      }
+    };
+
+    measureCycle();
+    const observer = new ResizeObserver(measureCycle);
+    observer.observe(pane);
+    observer.observe(gallery);
+    pane.addEventListener('scroll', wrapScroll, { passive: true });
+    pane.addEventListener('keydown', jumpToEdge);
+
+    return () => {
+      observer.disconnect();
+      pane.removeEventListener('scroll', wrapScroll);
+      pane.removeEventListener('keydown', jumpToEdge);
+      before.hidden = true;
+      after.hidden = true;
+      scrollTo(0);
+    };
+  }, []);
+
   // The Work carousel's three visible cards span about 710px at rest.
   return (
     <section
       aria-label="Gallery"
-      className="h-full max-h-[710px] w-full self-center overflow-y-auto px-8 max-[560px]:px-6"
+      className="h-full max-h-[710px] w-full self-center overflow-y-auto overscroll-y-none px-8 [overflow-anchor:none] [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 max-[560px]:px-6 [&::-webkit-scrollbar]:hidden"
+      ref={paneRef}
+      tabIndex={0}
     >
-      <div className="mx-auto grid w-full max-w-3xl gap-4">
-        {GALLERY_IMAGES.top.map((image) => (
-          <GalleryTile
-            image={image}
-            key={image.file}
-            sizes={FULL_IMAGE_SIZES}
-          />
-        ))}
-        <div className="grid grid-cols-2 gap-4">
-          {(['left', 'right'] as const).map((column) => (
-            <div
-              className="grid auto-rows-max content-between gap-4"
-              key={column}
-            >
-              {GALLERY_IMAGES[column].map((image) => (
-                <GalleryTile
-                  image={image}
-                  key={image.file}
-                  sizes={
-                    image.narrowOnDesktop
-                      ? PHONE_IMAGE_SIZES
-                      : COLUMN_IMAGE_SIZES
-                  }
-                />
-              ))}
-            </div>
-          ))}
+      <div className="grid gap-4">
+        <div aria-hidden="true" hidden inert ref={beforeRef}>
+          <GalleryGrid />
         </div>
-        {GALLERY_IMAGES.bottom.map((image) => (
-          <GalleryTile
-            image={image}
-            key={image.file}
-            sizes={FULL_IMAGE_SIZES}
-          />
-        ))}
+        <div ref={galleryRef}>
+          <GalleryGrid />
+        </div>
+        <div aria-hidden="true" hidden inert ref={afterRef}>
+          <GalleryGrid />
+        </div>
       </div>
     </section>
   );

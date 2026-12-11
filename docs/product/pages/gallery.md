@@ -22,7 +22,11 @@ The collection should favor strong, distinctive examples over exhaustive coverag
 
 Arrange the images in a polished, responsive composition that feels intentionally art-directed. The layout may vary image sizes and aspect ratios to create rhythm while preserving clear hierarchy, comfortable spacing, and legibility.
 
-The gallery panel may scroll independently when its content exceeds the viewport. Image loading and responsive sizing should preserve the portfolio's performance goals.
+The gallery panel scrolls independently when its content exceeds the viewport.
+Continuing past either end wraps to the other end in the same scroll direction.
+Keyboard users can focus the gallery and use Home or End to jump to the first
+or last tile. Image loading and responsive sizing should preserve the
+portfolio's performance goals.
 
 ## Desired Visitor Outcome
 
