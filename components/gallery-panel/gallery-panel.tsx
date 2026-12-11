@@ -45,7 +45,7 @@ function GalleryTile({ image, sizes }: { image: GalleryImage; sizes: string }) {
 
 function GalleryGrid() {
   return (
-    <div className="mx-auto grid w-full max-w-3xl gap-4">
+    <div className="grid gap-4">
       {GALLERY_IMAGES.top.map((image) => (
         <GalleryTile image={image} key={image.file} sizes={FULL_IMAGE_SIZES} />
       ))}
@@ -154,7 +154,7 @@ export function GalleryPanel() {
   return (
     <section
       aria-label="Gallery"
-      className="h-full max-h-[710px] w-full self-center overflow-y-auto overscroll-y-none px-8 [overflow-anchor:none] [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 max-[560px]:px-6 [&::-webkit-scrollbar]:hidden"
+      className="mx-auto h-full max-h-[710px] w-[calc(100%-4rem)] max-w-3xl self-center overflow-y-auto overscroll-y-none rounded-2xl [overflow-anchor:none] [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 max-[560px]:w-[calc(100%-3rem)] [&::-webkit-scrollbar]:hidden"
       ref={paneRef}
       tabIndex={0}
     >
