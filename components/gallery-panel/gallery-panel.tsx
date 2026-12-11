@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
 import { GALLERY_IMAGES, type GalleryImage } from './gallery-images';
 
@@ -11,6 +11,16 @@ const COLUMN_IMAGE_SIZES =
   '(max-width: 560px) calc(50vw - 32px), (max-width: 760px) calc(50vw - 40px), (max-width: 1664px) calc(25vw - 40px), 376px';
 const PHONE_IMAGE_SIZES =
   '(max-width: 560px) calc(50vw - 32px), (max-width: 760px) calc(50vw - 40px), (max-width: 1440px) calc(25vw - 40px), 320px';
+const AUTO_SCROLL_PIXELS_PER_SECOND = 18;
+const SCROLL_KEYS = [
+  'ArrowUp',
+  'ArrowDown',
+  'PageUp',
+  'PageDown',
+  'Home',
+  'End',
+  ' ',
+];
 
 function GalleryTile({ image, sizes }: { image: GalleryImage; sizes: string }) {
   const { alt, file, height, narrowOnDesktop, still, width } = image;
@@ -147,6 +157,85 @@ export function GalleryPanel() {
       before.hidden = true;
       after.hidden = true;
       scrollTo(0);
+    };
+  }, []);
+
+  useEffect(() => {
+    const pane = paneRef.current;
+    if (!pane) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame: number;
+    let previousTime: number | undefined;
+    let fractionalPixels = 0;
+    let manuallyScrolling = false;
+
+    const advance = (time: number) => {
+      if (previousTime !== undefined) {
+        // Cap elapsed time so returning to a backgrounded tab can't cause a jump.
+        const elapsed = Math.min(time - previousTime, 50);
+        fractionalPixels += (elapsed * AUTO_SCROLL_PIXELS_PER_SECOND) / 1000;
+        const pixels = Math.floor(fractionalPixels);
+        if (pixels > 0) {
+          fractionalPixels -= pixels;
+          pane.scrollTop += pixels;
+        }
+      }
+      previousTime = time;
+      frame = requestAnimationFrame(advance);
+    };
+
+    const syncMotion = () => {
+      cancelAnimationFrame(frame);
+      previousTime = undefined;
+      if (!reducedMotion.matches && !manuallyScrolling) {
+        frame = requestAnimationFrame(advance);
+      }
+    };
+
+    const hasScrollInteraction = () => pane.matches(':hover, :focus-visible');
+
+    const enterManualScroll = () => {
+      if (manuallyScrolling) return;
+      manuallyScrolling = true;
+      syncMotion();
+    };
+
+    const handleWheel = (event: WheelEvent) => {
+      if (
+        event.deltaY !== 0 &&
+        !event.ctrlKey &&
+        !event.shiftKey &&
+        hasScrollInteraction()
+      ) {
+        enterManualScroll();
+      }
+    };
+
+    const handleKey = (event: KeyboardEvent) => {
+      if (SCROLL_KEYS.includes(event.key)) enterManualScroll();
+    };
+
+    const resumeAutoScroll = () => {
+      if (!manuallyScrolling || hasScrollInteraction()) return;
+      manuallyScrolling = false;
+      syncMotion();
+    };
+
+    syncMotion();
+    reducedMotion.addEventListener('change', syncMotion);
+    pane.addEventListener('wheel', handleWheel, { passive: true });
+    pane.addEventListener('keydown', handleKey);
+    pane.addEventListener('mouseleave', resumeAutoScroll);
+    pane.addEventListener('blur', resumeAutoScroll);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      reducedMotion.removeEventListener('change', syncMotion);
+      pane.removeEventListener('wheel', handleWheel);
+      pane.removeEventListener('keydown', handleKey);
+      pane.removeEventListener('mouseleave', resumeAutoScroll);
+      pane.removeEventListener('blur', resumeAutoScroll);
     };
   }, []);
 

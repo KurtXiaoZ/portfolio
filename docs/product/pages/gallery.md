@@ -24,6 +24,9 @@ Arrange the images in a polished, responsive composition that feels intentionall
 
 The gallery panel scrolls independently when its content exceeds the viewport.
 Continuing past either end wraps to the other end in the same scroll direction.
+The panel slowly scrolls down on its own. Scrolling with the mouse, trackpad,
+or keyboard pauses auto-scroll. It resumes after the pointer and keyboard focus
+both leave. Auto-scroll stays off when reduced motion is enabled.
 Keyboard users can focus the gallery and use Home or End to jump to the first
 or last tile. Image loading and responsive sizing should preserve the
 portfolio's performance goals.
