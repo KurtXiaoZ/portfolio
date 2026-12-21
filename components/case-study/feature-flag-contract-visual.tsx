@@ -259,9 +259,9 @@ export function FeatureFlagContractVisual() {
             inert={index !== activeIndex}
             key={example.name}
           >
-            <h4 className="text-base font-medium tracking-[-0.02em] text-[#30312d] dark:text-[#dedfd8]">
+            <h3 className="text-base font-medium tracking-[-0.02em] text-[#30312d] dark:text-[#dedfd8]">
               {example.name}()
-            </h4>
+            </h3>
             <p className="mt-2 max-w-lg">{example.scenario}</p>
             {index === 0 && (
               <p className="mt-4 text-[0.6875rem] text-[#777970] dark:text-[#989b91]">
