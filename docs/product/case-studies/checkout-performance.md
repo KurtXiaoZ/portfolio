@@ -7,18 +7,23 @@ Media planning: [thumbnail and capture spec](../../../media/projects/checkout-la
 Implemented at `/work/checkout-latency-reduction`. Narrative development and
 publication review remain pending.
 
-The Impacts section reflects the supplied source case study: a 50% (2.9-second)
+The Performance Gains section reflects the supplied source case study: a 50% (2.9-second)
 reduction in first-page load latency, 65% less downstream service load, and 30%
 fewer user-facing API errors. It also describes a contribution to the broader
 checkout redesign, which achieved a 4.8% conversion gain on an experience serving
 7 million transactions daily. The conversion result is attributed to the broader
 redesign rather than to latency work alone.
 
-The Solution section uses the supplied Figma checkout loading still, a
+The article uses descriptive top-level headings for Speed at Checkout, Latency
+Challenges, Optimizing Page-Load Latency, Reducing Downstream Request Latency,
+and Measurement and Regression Protection. The two optimization sections use
+bold inline labels for the individual engineering decisions.
+
+The optimization sections use the supplied Figma checkout loading still, a
 looping streaming GIF converted from the supplied video, and diagrams for query
-deduplication and parallel data fetching. These illustrative visuals replace the
-four coded demo placeholders. Each section shows one media element scaled to
-fit without cropping. The GIF plays automatically without video controls;
+deduplication and parallel data fetching. Each visual appears alongside its
+associated optimization and scales to fit without cropping. The GIF plays
+automatically without video controls;
 reduced-motion visitors see the matching still instead. The media spec records
 the selected originals and website exports.
 
