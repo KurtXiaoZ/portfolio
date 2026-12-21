@@ -95,7 +95,7 @@ export function BnplPlatformCaseStudy() {
     <article className="mx-auto w-full max-w-3xl px-10 pt-9 pb-28 max-[960px]:px-7 max-[560px]:px-5">
       <section aria-labelledby="context" className="pt-20 max-[760px]:pt-12">
         <h1 className={headingClassName} id="context" tabIndex={-1}>
-          Context
+          Buy Now, Pay Later at PayPal
         </h1>
         <div className={bodyClassName}>
           <p>
@@ -113,7 +113,7 @@ export function BnplPlatformCaseStudy() {
         </div>
       </section>
 
-      <CaseStudySection id="problem" title="Problem">
+      <CaseStudySection id="problem" title="Integration Challenges">
         <p>
           Making BNPL products available across checkout experiences introduced
           several integration challenges:
@@ -122,7 +122,7 @@ export function BnplPlatformCaseStudy() {
           <li>
             <strong>Multiple entry points to the same BNPL experience:</strong>{' '}
             Different checkout experiences needed access to the same BNPL
-            capabilities through a reusable integration.
+            capabilities through a scalable integration.
           </li>
           <li>
             <strong>Coupled development and releases:</strong> BNPL’s distinct
@@ -137,9 +137,9 @@ export function BnplPlatformCaseStudy() {
         </ul>
       </CaseStudySection>
 
-      <CaseStudySection id="solution" title="Solution">
+      <CaseStudySection id="solution" title="A Scalable Iframe-Based Platform">
         <p>
-          We built a reusable iframe-based integration that connected multiple
+          We built a scalable iframe-based integration that connected multiple
           checkout entry points to the same BNPL experience, allowed BNPL and
           checkout to evolve independently, and preserved a seamless checkout
           journey.
@@ -154,9 +154,6 @@ export function BnplPlatformCaseStudy() {
               src="/images/case-studies/bnpl-platform-checkout-hires.webp"
             />
           </div>
-          <figcaption className="mt-3 text-xs leading-5 text-[#777970] dark:text-[#989b91]">
-            Illustrative Pay Monthly checkout and application.
-          </figcaption>
         </figure>
 
         <div className="pt-3">
@@ -324,7 +321,7 @@ export function BnplPlatformCaseStudy() {
                 18
               </span>
               <span className="mt-3 block">
-                BNPL products integrated through the reusable embedded platform.
+                BNPL products integrated through the scalable embedded platform.
               </span>
             </dd>
           </div>
