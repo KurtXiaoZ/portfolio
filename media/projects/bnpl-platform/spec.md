@@ -28,18 +28,21 @@ The supplied checkout and application screens are illustrative examples.
 
 PNG originals retain their full resolution and transparency. Website WebP files
 use lossless compression, and SVG exports are served directly. Images retain
-their original proportions without cropping or colored letterboxing. Product
-flows and Completion each use a single diagram at every width. The interactive
-preload/launch stepper uses the four stage images below.
+their original proportions without colored letterboxing. Product
+flows and Completion each use a single diagram at every width. The From Preload
+to Launch section uses the four stage images below.
 
-## Lifecycle Stepper Images
+## Lifecycle Stage Images
 
 Updated on November 26, 2026 from the
 [preload and launch artwork in Figma](https://www.figma.com/design/QwHCDDOuBUWnHbsN3GDyeI/Untitled?node-id=107-2).
 Each 3222 × 2778 image replaces the corresponding code-drawn illustration.
-The stage navigation and expandable implementation examples remain interactive.
-Serve lossless WebP copies at their original aspect ratio, without cropping,
-overlays, or extra framing. Preserve the source PNGs in `originals/`.
+Stages appear in an aligned storyboard, with shared column labels and expandable
+implementation examples. Serve lossless WebP copies with their proportions intact.
+The article displays the aligned panels from each image, trimming their shared
+background and captions. Launch renders the right panel as a centered
+"Visible in checkout" label in the page.
+Preserve the source PNGs in `originals/`.
 
 | Stage     | Figma node | Original                                      | Website asset                                                             |
 | --------- | ---------- | --------------------------------------------- | ------------------------------------------------------------------------- |

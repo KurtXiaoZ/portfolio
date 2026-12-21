@@ -8,38 +8,35 @@ Implemented at `/work/bnpl-platform` and linked from the featured-work carousel.
 The page follows `knowledge-base/bnpl-platform/case-study.md` in the sibling
 `paypal` repository, covering context, integration challenges, the reusable
 iframe solution, shared React context, session recovery, and preload and launch
-orchestration. Preload and launch uses a guided stepper with a connected stage
-rail, a short explanation, and a Figma-exported image for each stage showing
-the buyer’s view alongside the embedded application’s state. The images retain
-their full proportions at every width and use descriptive alternative text.
-Visitors can choose a stage directly or use Back and Next. The final Change
-offer action returns to Preload to demonstrate restarting preparation.
+orchestration. The article uses descriptive top-level headings, with shared
+React context and session recovery grouped under Managing Integration State.
+From Preload to Launch uses an aligned storyboard in the article,
+with shared Buyer Sees and Embedded Application column labels, a short
+explanation, and a Figma-exported image for each stage. Visitors can
+scroll through all four stages in order. Each illustration displays the two
+panels directly on the page.
 The source draft’s simplified code examples remain in native
-expandable panels, including the shared context example. Context includes a
-product-stack image showing several BNPL applications, and Solution shows
-checkout beside an embedded Pay Monthly application. Checkout artwork is
-illustrative.
+expandable panels, including the shared context example. Buy Now, Pay Later
+at PayPal includes a product-stack image showing several BNPL applications.
+A Scalable Iframe-Based Platform shows checkout beside an embedded Pay Monthly
+application. Checkout artwork is illustrative.
 
-Preload and launch is presented as four numbered stages: load code into a
+From Preload to Launch is presented as four stages: load code into a
 hidden iframe, start the application, report that the first screen is ready,
-and reveal the iframe when the buyer has also requested Continue. Selection
-changes form a return path to preparation rather than a fifth stage. App start
+and reveal the iframe when the buyer has also requested Continue. App start
 is distinct from the earlier checkout-provider setup and from screen readiness.
-The stepper is a focused Client Component. The article, product-flow diagram,
-and example content passed into the stepper remain server-rendered. The stage
-rail reflows into two rows in a narrow article pane; controls work with the
-keyboard and announce the selected stage and iframe visibility.
-Back and Next move reading focus to the selected stage’s heading so the new
-explanation is visible within the scrollable article pane.
+The lifecycle sequence, article, product-flow diagram, and example content are
+server-rendered. The implementation examples use native expandable panels
+within their corresponding stages.
 
-The concise product-flow section follows preload and launch, using the source
+Product-Specific Experiences follows preload and launch, using the source
 draft’s description of shared application logic and product configuration. A
 responsive Figma-exported architecture diagram shows checkout supplying offer details, the
 embedded BNPL application exchanging product data with BNPL downstream services, and the
 application outcome returning to checkout. Labels use terms that are meaningful
 without PayPal-specific knowledge.
 
-Completion follows the product-flow section with the source draft’s concise
+Returning Control to Checkout follows with the source draft’s concise
 paragraph and a Figma-exported sequence diagram. The
 [copied Mermaid source](diagrams/bnpl-completion.mmd) remains the semantic
 reference for its three participants, message labels, and self-calls; the SVGs
@@ -47,8 +44,8 @@ are maintained in Figma rather than regenerated from Mermaid. Product flows
 and Completion each use one diagram at every width, scaled to fit without
 horizontal scrolling. Checkout retains responsibility for payment authorization.
 
-The Impacts section follows the source draft’s two results: 18 BNPL products
-integrated through the reusable embedded platform and 840K applications
+Adoption and Scale follows the source draft’s two results: 18 BNPL products
+integrated through the scalable embedded platform and 840K applications
 supported per day. The page presents these as adoption and scale metrics.
 Personal responsibilities still need confirmation before adding individual
 attribution beyond the source's team-level account.

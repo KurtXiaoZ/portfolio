@@ -5,7 +5,7 @@ import {
   CompletionVisual,
   ProductFlowsVisual,
 } from '@/components/case-study/bnpl-launch-visuals';
-import { BnplLifecycleStepper } from '@/components/case-study/bnpl-lifecycle-stepper';
+import { BnplLifecycleStages } from '@/components/case-study/bnpl-lifecycle-stages';
 
 const sharedContextExample = `const BNPLContext = createContext(null);
 
@@ -155,86 +155,66 @@ export function BnplPlatformCaseStudy() {
             />
           </div>
         </figure>
+      </CaseStudySection>
 
-        <div className="pt-3">
-          <h3 className="text-base leading-tight font-medium tracking-[-0.02em] text-[#30312d] dark:text-[#dedfd8]">
-            Setup and context
-          </h3>
-          <p className="mt-4">
-            Each checkout entry point initialized a shared React provider with
-            checkout configuration and callbacks for application outcomes and
-            errors. The provider coordinated integration state and supported
-            recovery across interruptions.
+      <CaseStudySection
+        id="managing-integration-state"
+        title="Managing Integration State"
+      >
+        <p>
+          Each checkout entry point initialized a shared React provider with
+          checkout configuration and callbacks for application outcomes and
+          errors. The provider coordinated integration state and supported
+          recovery across interruptions.
+        </p>
+
+        <p>
+          <strong>Shared Context.</strong> React Context and hooks made checkout
+          configuration, integration state, and outcome/error callbacks
+          available to components using the integration.
+        </p>
+        <ImplementationDetails label="View shared context example">
+          <p id="shared-context-description">
+            Simplified JSX; types, reducer logic, and checkout handlers are
+            omitted.
           </p>
-        </div>
-
-        <div>
-          <h4 className="font-medium text-[#30312d] dark:text-[#dedfd8]">
-            Shared context
-          </h4>
-          <p className="mt-4">
-            React Context and hooks made checkout configuration, integration
-            state, and outcome/error callbacks available to components using the
-            integration.
-          </p>
-          <ImplementationDetails label="View shared context example">
-            <p id="shared-context-description">
-              Simplified JSX; types, reducer logic, and checkout handlers are
-              omitted.
-            </p>
-            <CodeExample
-              descriptionId="shared-context-description"
-              label="Simplified BNPL provider and shared context example"
-            >
-              {sharedContextExample}
-            </CodeExample>
-          </ImplementationDetails>
-        </div>
-
-        <hr className="border-0 border-t border-[#171814]/10 dark:border-[#f0f0e9]/15" />
-
-        <div>
-          <h4 className="font-medium text-[#30312d] dark:text-[#dedfd8]">
-            Session recovery
-          </h4>
-          <p className="mt-4">
-            The provider persisted relevant integration state so checkout could
-            recover after a refresh or authentication redirect.
-          </p>
-          <ul className="mt-4 list-disc space-y-4 pl-5 marker:text-[#168465] dark:marker:text-[#71d9b7]">
-            <li>
-              <strong>Persist:</strong> Serialize integration state to{' '}
-              <code>sessionStorage</code> after state updates, keyed by checkout
-              session.
-            </li>
-            <li>
-              <strong>Recover:</strong> Restore saved state with fresh checkout
-              configuration, reset processing statuses, and resume previously
-              requested launches.
-            </li>
-            <li>
-              <strong>Fallback:</strong> Keep state in memory when storage is
-              unavailable, starting fresh on reload.
-            </li>
-          </ul>
-        </div>
-
-        <hr className="border-0 border-t border-[#171814]/10 dark:border-[#f0f0e9]/15" />
-
-        <div className="pt-3">
-          <h3
-            className="scroll-mt-9 text-base leading-tight font-medium tracking-[-0.02em] text-[#30312d] dark:text-[#dedfd8]"
-            id="preload-and-launch"
+          <CodeExample
+            descriptionId="shared-context-description"
+            label="Simplified BNPL provider and shared context example"
           >
-            Preload and launch
-          </h3>
-          <p className="mt-4">
-            Four stages take the embedded application from hidden code to a
-            visible financing experience.
-          </p>
-        </div>
+            {sharedContextExample}
+          </CodeExample>
+        </ImplementationDetails>
 
-        <BnplLifecycleStepper
+        <p>
+          <strong>Session Recovery.</strong> The provider persisted relevant
+          integration state so checkout could recover after a refresh or
+          authentication redirect.
+        </p>
+        <ul className="list-disc space-y-4 pl-5 marker:text-[#168465] dark:marker:text-[#71d9b7]">
+          <li>
+            <strong>Persist:</strong> Serialize integration state to{' '}
+            <code>sessionStorage</code> after state updates, keyed by checkout
+            session.
+          </li>
+          <li>
+            <strong>Recover:</strong> Restore saved state with fresh checkout
+            configuration, reset processing statuses, and resume previously
+            requested launches.
+          </li>
+          <li>
+            <strong>Fallback:</strong> Keep state in memory when storage is
+            unavailable, starting fresh on reload.
+          </li>
+        </ul>
+      </CaseStudySection>
+
+      <CaseStudySection id="preload-and-launch" title="From Preload to Launch">
+        <p>
+          Four stages take the embedded application from hidden code to a
+          visible financing experience.
+        </p>
+        <BnplLifecycleStages
           preloadExample={
             <ImplementationDetails label="View iframe implementation">
               <p id="preload-iframe-description">
@@ -272,45 +252,28 @@ export function BnplPlatformCaseStudy() {
             </ImplementationDetails>
           }
         />
-
-        <hr className="border-0 border-t border-[#171814]/10 dark:border-[#f0f0e9]/15" />
-
-        <section aria-labelledby="product-flows" className="pt-3">
-          <h3
-            className="scroll-mt-9 text-base leading-tight font-medium tracking-[-0.02em] text-[#30312d] dark:text-[#dedfd8]"
-            id="product-flows"
-          >
-            Product flows inside the embedded application
-          </h3>
-          <p className="mt-4">
-            Once initialized, the financing application used the selected offer
-            and checkout details to choose the experience to display. Shared
-            logic managed screens, application state, and requests to credit
-            services. Product configuration defined the steps, form fields, and
-            disclosures.
-          </p>
-          <ProductFlowsVisual />
-        </section>
-
-        <hr className="border-0 border-t border-[#171814]/10 dark:border-[#f0f0e9]/15" />
-
-        <section aria-labelledby="completion" className="pt-3">
-          <h3
-            className="scroll-mt-9 text-base leading-tight font-medium tracking-[-0.02em] text-[#30312d] dark:text-[#dedfd8]"
-            id="completion"
-          >
-            Completion
-          </h3>
-          <p className="mt-4">
-            When the BNPL application ended, the integration returned its result
-            and control to checkout. Checkout applied the outcome and retained
-            responsibility for payment authorization.
-          </p>
-          <CompletionVisual />
-        </section>
       </CaseStudySection>
 
-      <CaseStudySection id="impacts" title="Impacts">
+      <CaseStudySection id="product-flows" title="Product-Specific Experiences">
+        <p>
+          Once initialized, the financing application used the selected offer
+          and checkout details to choose the experience to display. Shared logic
+          managed screens, application state, and requests to credit services.
+          Product configuration defined the steps, form fields, and disclosures.
+        </p>
+        <ProductFlowsVisual />
+      </CaseStudySection>
+
+      <CaseStudySection id="completion" title="Returning Control to Checkout">
+        <p>
+          When the BNPL application ended, the integration returned its result
+          and control to checkout. Checkout applied the outcome and retained
+          responsibility for payment authorization.
+        </p>
+        <CompletionVisual />
+      </CaseStudySection>
+
+      <CaseStudySection id="impacts" title="Adoption and Scale">
         <dl className="grid grid-cols-2 gap-x-8 gap-y-7 max-[560px]:grid-cols-1">
           <div className="border-t border-[#171814]/10 pt-5 dark:border-[#f0f0e9]/15">
             <dt className="text-xs font-medium tracking-[0.12em] text-[#777970] uppercase dark:text-[#989b91]">

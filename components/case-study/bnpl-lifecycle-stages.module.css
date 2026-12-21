@@ -1,0 +1,24 @@
+/* Both panels have the same bounds across the four 3222 × 2778 exports. */
+.panel {
+  position: relative;
+  aspect-ratio: 1458 / 1980;
+  overflow: hidden;
+  border-radius: 4.2% / 3.1%;
+}
+
+.buyerImage,
+.applicationImage {
+  position: absolute;
+  top: calc(-264 / 1980 * 100%);
+  width: calc(3222 / 1458 * 100%);
+  max-width: none;
+  height: auto;
+}
+
+.buyerImage {
+  left: calc(-103 / 1458 * 100%);
+}
+
+.applicationImage {
+  left: calc(-1655 / 1458 * 100%);
+}
