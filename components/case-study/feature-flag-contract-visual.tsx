@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import { CodeSyntax, CodeTokens, highlightTypeScript } from './code-syntax';
 
 interface CodePart {
   code: string;
@@ -82,9 +83,12 @@ const examples: FlagExample[] = [
   },
 ];
 
-function ExampleCode({ parts }: { parts: CodePart[] }) {
+async function ExampleCode({ parts }: { parts: CodePart[] }) {
   const lines = parts.flatMap(({ code, added }) =>
     code.split('\n').map((text) => ({ text, added })),
+  );
+  const highlighted = await highlightTypeScript(
+    lines.map(({ text }) => text).join('\n'),
   );
 
   return (
@@ -95,12 +99,12 @@ function ExampleCode({ parts }: { parts: CodePart[] }) {
             className={clsx(
               'block min-h-6 border-l-2 px-3',
               added
-                ? 'border-[#168465] bg-[#168465]/5 dark:border-[#71d9b7] dark:bg-[#71d9b7]/5'
+                ? 'border-neutral-400 bg-[#e8e8e8] dark:border-neutral-500 dark:bg-neutral-800'
                 : 'border-transparent',
             )}
             key={index}
           >
-            {text || '\u00a0'}
+            {text ? <CodeTokens tokens={highlighted[index]} /> : '\u00a0'}
             {index < lines.length - 1 ? '\n' : ''}
           </span>
         ))}
@@ -111,11 +115,13 @@ function ExampleCode({ parts }: { parts: CodePart[] }) {
 
 function ExampleCodePanel({ example }: { example: FlagExample }) {
   return (
-    <div className="flex min-w-0 flex-col gap-3 overflow-hidden rounded-xl bg-[#f3f5ef] py-3 dark:bg-[#20221d]">
+    <div className="flex min-w-0 flex-col gap-3 overflow-hidden rounded-xl border border-neutral-200 bg-[#f5f5f5] py-3 text-black dark:border-neutral-700 dark:bg-[#1e1e1e] dark:text-[#d4d4d4]">
       <ExampleCode parts={example.parts} />
-      <div className="mx-3 mt-auto space-y-2 border-t border-[#171814]/10 pt-3 dark:border-[#f0f0e9]/15">
+      <div className="mx-3 mt-auto space-y-2 border-t border-neutral-200 pt-3 dark:border-neutral-700">
         <pre className="font-mono text-xs leading-6 whitespace-pre-wrap [overflow-wrap:anywhere]">
-          <code>{example.consumer}</code>
+          <code>
+            <CodeSyntax>{example.consumer}</CodeSyntax>
+          </code>
         </pre>
       </div>
     </div>

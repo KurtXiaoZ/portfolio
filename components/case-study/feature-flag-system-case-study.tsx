@@ -1,3 +1,4 @@
+import { CodeSyntax } from '@/components/case-study/code-syntax';
 import { FeatureFlagCatalogVisual } from '@/components/case-study/feature-flag-catalog-visual';
 import { FeatureFlagContractVisual } from '@/components/case-study/feature-flag-contract-visual';
 import { FlagInstrumentationVisual } from '@/components/case-study/flag-instrumentation-visual';
@@ -138,15 +139,17 @@ export function FeatureFlagSystemCaseStudy() {
               Other requests receive their own, keeping decisions separate.
               <pre
                 aria-label="Pseudocode: create a store for each request"
-                className="mt-3 border-l-2 border-[#168465]/30 bg-[#168465]/[0.03] px-4 py-3 font-mono text-xs leading-6 whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-[#71d9b7]/30 dark:bg-[#71d9b7]/[0.03]"
+                className="mt-3 rounded-xl border border-neutral-200 bg-[#f5f5f5] px-4 py-3 font-mono text-xs leading-6 text-black whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-neutral-700 dark:bg-[#1e1e1e] dark:text-[#d4d4d4]"
               >
-                <code>{`const stores = new AsyncLocalStorage();
+                <code>
+                  <CodeSyntax>{`const stores = new AsyncLocalStorage();
 
 // In request middleware
 stores.run({
   context: { request },
   cache: new Map(),
-}, next);`}</code>
+}, next);`}</CodeSyntax>
+                </code>
               </pre>
             </li>
             <li>
@@ -158,11 +161,13 @@ stores.run({
               function having to pass it along.
               <pre
                 aria-label="Pseudocode: access the current request's store"
-                className="mt-3 border-l-2 border-[#168465]/30 bg-[#168465]/[0.03] px-4 py-3 font-mono text-xs leading-6 whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-[#71d9b7]/30 dark:bg-[#71d9b7]/[0.03]"
+                className="mt-3 rounded-xl border border-neutral-200 bg-[#f5f5f5] px-4 py-3 font-mono text-xs leading-6 text-black whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-neutral-700 dark:bg-[#1e1e1e] dark:text-[#d4d4d4]"
               >
-                <code>{`// Inside a flag call, wherever it happens
+                <code>
+                  <CodeSyntax>{`// Inside a flag call, wherever it happens
 const { cache, context } = stores.getStore();
-// Same request → same store`}</code>
+// Same request → same store`}</CodeSyntax>
+                </code>
               </pre>
             </li>
             <li>
@@ -176,9 +181,10 @@ const { cache, context } = stores.getStore();
               they all receive the same decision.
               <pre
                 aria-label="Pseudocode: reuse a decision or pending evaluation"
-                className="mt-3 border-l-2 border-[#168465]/30 bg-[#168465]/[0.03] px-4 py-3 font-mono text-xs leading-6 whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-[#71d9b7]/30 dark:bg-[#71d9b7]/[0.03]"
+                className="mt-3 rounded-xl border border-neutral-200 bg-[#f5f5f5] px-4 py-3 font-mono text-xs leading-6 text-black whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-neutral-700 dark:bg-[#1e1e1e] dark:text-[#d4d4d4]"
               >
-                <code>{`// Inside the shared flag function
+                <code>
+                  <CodeSyntax>{`// Inside the shared flag function
 if (!cache.has(flag.key)) {
   const decision = flag.decide(context);
   cache.set(flag.key, decision); // Save the promise immediately
@@ -191,18 +197,21 @@ if (isPromiseLike(sharedDecision)) {
   return sharedDecision.then(value => value.result);
 }
 
-return sharedDecision.result; // Synchronous flag`}</code>
+return sharedDecision.result; // Synchronous flag`}</CodeSyntax>
+                </code>
               </pre>
               <pre
                 aria-label="Pseudocode: two concurrent calls share one evaluation"
-                className="mt-3 border-l-2 border-[#168465]/30 bg-[#168465]/[0.03] px-4 py-3 font-mono text-xs leading-6 whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-[#71d9b7]/30 dark:bg-[#71d9b7]/[0.03]"
+                className="mt-3 rounded-xl border border-neutral-200 bg-[#f5f5f5] px-4 py-3 font-mono text-xs leading-6 text-black whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-neutral-700 dark:bg-[#1e1e1e] dark:text-[#d4d4d4]"
               >
-                <code>{`// Same request: two calls, one evaluation
+                <code>
+                  <CodeSyntax>{`// Same request: two calls, one evaluation
 const [a, b] = await Promise.all([
   showSummary(),
   showSummary(),
 ]);
-// Both receive the same result`}</code>
+// Both receive the same result`}</CodeSyntax>
+                </code>
               </pre>
             </li>
           </ol>
@@ -238,12 +247,14 @@ const [a, b] = await Promise.all([
               reuse across requests.
               <pre
                 aria-label="Pseudocode: preload and index experiment rules"
-                className="mt-3 border-l-2 border-[#168465]/30 bg-[#168465]/[0.03] px-4 py-3 font-mono text-xs leading-6 whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-[#71d9b7]/30 dark:bg-[#71d9b7]/[0.03]"
+                className="mt-3 rounded-xl border border-neutral-200 bg-[#f5f5f5] px-4 py-3 font-mono text-xs leading-6 text-black whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-neutral-700 dark:bg-[#1e1e1e] dark:text-[#d4d4d4]"
               >
-                <code>{`// During server initialization
+                <code>
+                  <CodeSyntax>{`// During server initialization
 const experiments = experimentsFrom(flagCatalog);
 const metadata = await fetchRules(experiments);
-rulesCache = indexRules(metadata);`}</code>
+rulesCache = indexRules(metadata);`}</CodeSyntax>
+                </code>
               </pre>
             </li>
             <li>
@@ -254,9 +265,10 @@ rulesCache = indexRules(metadata);`}</code>
               keeping rendering synchronous.
               <pre
                 aria-label="Pseudocode: evaluate with cached rules and request context"
-                className="mt-3 border-l-2 border-[#168465]/30 bg-[#168465]/[0.03] px-4 py-3 font-mono text-xs leading-6 whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-[#71d9b7]/30 dark:bg-[#71d9b7]/[0.03]"
+                className="mt-3 rounded-xl border border-neutral-200 bg-[#f5f5f5] px-4 py-3 font-mono text-xs leading-6 text-black whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-neutral-700 dark:bg-[#1e1e1e] dark:text-[#d4d4d4]"
               >
-                <code>{`const rules = rulesCache.get(flag.experiment);
+                <code>
+                  <CodeSyntax>{`const rules = rulesCache.get(flag.experiment);
 
 if (!rules) {
   logCacheMiss(flag);
@@ -264,7 +276,8 @@ if (!rules) {
   return flag.defaultValue;
 }
 
-return evaluateLocally(rules, requestContext);`}</code>
+return evaluateLocally(rules, requestContext);`}</CodeSyntax>
+                </code>
               </pre>
             </li>
             <li>
@@ -275,15 +288,17 @@ return evaluateLocally(rules, requestContext);`}</code>
               its existing rules and continued evaluating requests locally.
               <pre
                 aria-label="Pseudocode: retain existing rules when a refresh fails"
-                className="mt-3 border-l-2 border-[#168465]/30 bg-[#168465]/[0.03] px-4 py-3 font-mono text-xs leading-6 whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-[#71d9b7]/30 dark:bg-[#71d9b7]/[0.03]"
+                className="mt-3 rounded-xl border border-neutral-200 bg-[#f5f5f5] px-4 py-3 font-mono text-xs leading-6 text-black whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-neutral-700 dark:bg-[#1e1e1e] dark:text-[#d4d4d4]"
               >
-                <code>{`// Each server instance runs this periodically
+                <code>
+                  <CodeSyntax>{`// Each server instance runs this periodically
 try {
   const updated = await fetchRules(experiments);
   rulesCache = indexRules(updated);
 } catch (error) {
   logRefreshFailure(error); // Keep existing rules
-}`}</code>
+}`}</CodeSyntax>
+                </code>
               </pre>
             </li>
           </ol>
@@ -316,9 +331,10 @@ try {
               reason.
               <pre
                 aria-label="Pseudocode: report a flag decision with experiment attribution"
-                className="mt-3 border-l-2 border-[#168465]/30 bg-[#168465]/[0.03] px-4 py-3 font-mono text-xs leading-6 whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-[#71d9b7]/30 dark:bg-[#71d9b7]/[0.03]"
+                className="mt-3 rounded-xl border border-neutral-200 bg-[#f5f5f5] px-4 py-3 font-mono text-xs leading-6 text-black whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-neutral-700 dark:bg-[#1e1e1e] dark:text-[#d4d4d4]"
               >
-                <code>{`// Shared resolution callback
+                <code>
+                  <CodeSyntax>{`// Shared resolution callback
 onResolve(flag, decision) {
   emitDecision({
     flag: flag.key,
@@ -326,7 +342,8 @@ onResolve(flag, decision) {
     reason: decision.ineligibilityReason,
     ...experimentAttribution(decision),
   });
-}`}</code>
+}`}</CodeSyntax>
+                </code>
               </pre>
             </li>
             <li>
@@ -336,11 +353,13 @@ onResolve(flag, decision) {
               continue.
               <pre
                 aria-label="Pseudocode: report an evaluation failure and return the configured default"
-                className="mt-3 border-l-2 border-[#168465]/30 bg-[#168465]/[0.03] px-4 py-3 font-mono text-xs leading-6 whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-[#71d9b7]/30 dark:bg-[#71d9b7]/[0.03]"
+                className="mt-3 rounded-xl border border-neutral-200 bg-[#f5f5f5] px-4 py-3 font-mono text-xs leading-6 text-black whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-neutral-700 dark:bg-[#1e1e1e] dark:text-[#d4d4d4]"
               >
-                <code>{`// Shared failure handling
+                <code>
+                  <CodeSyntax>{`// Shared failure handling
 onError(flag, error);
-return flag.defaultValue;`}</code>
+return flag.defaultValue;`}</CodeSyntax>
+                </code>
               </pre>
             </li>
             <li>
@@ -352,14 +371,16 @@ return flag.defaultValue;`}</code>
               emitting another resolution event.
               <pre
                 aria-label="Pseudocode: reuse a cached decision without repeating resolution telemetry"
-                className="mt-3 border-l-2 border-[#168465]/30 bg-[#168465]/[0.03] px-4 py-3 font-mono text-xs leading-6 whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-[#71d9b7]/30 dark:bg-[#71d9b7]/[0.03]"
+                className="mt-3 rounded-xl border border-neutral-200 bg-[#f5f5f5] px-4 py-3 font-mono text-xs leading-6 text-black whitespace-pre-wrap [overflow-wrap:anywhere] dark:border-neutral-700 dark:bg-[#1e1e1e] dark:text-[#d4d4d4]"
               >
-                <code>{`if (cache.has(flag.key)) {
+                <code>
+                  <CodeSyntax>{`if (cache.has(flag.key)) {
   // No new onResolve event
   return readCachedDecision(flag.key);
 }
 
-// Only a fresh evaluation triggers onResolve`}</code>
+// Only a fresh evaluation triggers onResolve`}</CodeSyntax>
+                </code>
               </pre>
             </li>
           </ol>

@@ -1,3 +1,5 @@
+import { CodeSyntax } from './code-syntax';
+
 export function FeatureFlagCatalogVisual() {
   return (
     <figure
@@ -35,7 +37,7 @@ export function FeatureFlagCatalogVisual() {
           Generated at build time ↓
         </p>
 
-        <div className="border border-[#171814]/15 bg-[#fafaf7] dark:border-[#f0f0e9]/15 dark:bg-[#191a16]">
+        <div className="overflow-hidden rounded-xl border border-neutral-200 bg-[#f5f5f5] dark:border-neutral-700 dark:bg-[#1e1e1e]">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[#171814]/10 px-4 py-3 dark:border-[#f0f0e9]/10">
             <code className="font-medium text-[#30312d] dark:text-[#dedfd8]">
               flags.ts
@@ -50,8 +52,8 @@ export function FeatureFlagCatalogVisual() {
                 <code className="font-medium text-[#30312d] dark:text-[#dedfd8]">
                   new-summary
                 </code>
-                <code className="text-[#168465] dark:text-[#71d9b7]">
-                  boolean
+                <code>
+                  <CodeSyntax>boolean</CodeSyntax>
                 </code>
               </div>
               <p className="mt-1 text-[0.6875rem]">Name and default value</p>
@@ -63,8 +65,8 @@ export function FeatureFlagCatalogVisual() {
               <p className="mt-1 text-[0.6875rem]">
                 Experiment, treatment options, and default value
               </p>
-              <code className="mt-2 block text-[0.6875rem] text-[#168465] [overflow-wrap:anywhere] dark:text-[#71d9b7]">
-                {'"A" | "B"'}
+              <code className="mt-2 block text-[0.6875rem] [overflow-wrap:anywhere]">
+                <CodeSyntax>{'"A" | "B"'}</CodeSyntax>
               </code>
             </li>
           </ul>
