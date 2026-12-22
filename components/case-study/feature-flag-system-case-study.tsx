@@ -132,7 +132,7 @@ export function FeatureFlagSystemCaseStudy() {
             one server request.
           </p>
           <RequestScopedDecisionsVisual />
-          <ol className="list-decimal space-y-3 pl-5 marker:text-[#168465] dark:marker:text-[#71d9b7]">
+          <ol className="list-decimal space-y-3 pl-5 marker:text-[#171814] dark:marker:text-[#f0f0e9]">
             <li>
               <strong className="font-bold">A request arrives.</strong>{' '}
               Middleware opens a dedicated decision store for that request.
@@ -237,7 +237,7 @@ const [a, b] = await Promise.all([
             delays and dependence on downstream services.
           </p>
           <LocalExperimentEvaluationVisual />
-          <ol className="list-decimal space-y-3 pl-5 marker:text-[#168465] dark:marker:text-[#71d9b7]">
+          <ol className="list-decimal space-y-3 pl-5 marker:text-[#171814] dark:marker:text-[#f0f0e9]">
             <li>
               <strong className="font-bold">
                 Prepare before requests arrive.
@@ -324,7 +324,7 @@ try {
             metrics.
           </p>
           <FlagInstrumentationVisual />
-          <ol className="list-decimal space-y-3 pl-5 marker:text-[#168465] dark:marker:text-[#71d9b7]">
+          <ol className="list-decimal space-y-3 pl-5 marker:text-[#171814] dark:marker:text-[#f0f0e9]">
             <li>
               <strong className="font-bold">A flag resolves.</strong> One shared
               callback reported the flag, its decision, and any ineligibility
