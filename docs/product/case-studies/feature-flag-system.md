@@ -33,17 +33,15 @@ navigation. It is illustrative, not an internal production capture.
   while preserving TypeScript result types and valid defaults. A shorter
   supporting paragraph covers the generated catalog’s role in experiment-rule
   preloading, developer tooling, and typed test overrides.
-  A horizontal carousel has three slides: `flag()`, `elmoFlag()`, and
-  `rampFlag()`. The core slide shows all six configuration attributes and core
-  functionality. Adapter slides explain their scenarios, mark added
-  configuration, and describe the behavior built on the core. Each slide has a
-  consumer call and return type. Navigation supports named buttons, previous
-  and next controls, arrow keys, touch/trackpad scrolling, and reduced motion.
-  Examples use illustrative names and eligibility logic.
+  The `flag()` example spans the full content width, followed by `elmoFlag()`
+  and `rampFlag()` side by side. The adapters stack when the content pane is
+  narrow. Each example pairs a configuration and typed consumer call with a
+  concise description of its functionality. Adapter-specific configuration is
+  highlighted. Examples use illustrative names and eligibility logic.
   A compact static flow illustration follows the catalog paragraph: application
   definitions converge into a generated inventory and types, then branch to
   preloading, developer tools, and typed overrides. The generated-file view uses
-  illustrative flag metadata and avoids repeating the carousel’s code layout.
+  illustrative flag metadata.
 - Request-Scoped Decisions uses a short introduction and a shared-cache
   diagram: middleware, React Server Components, and server-side rendering call
   the same flag within one server request. The boundary shows an example

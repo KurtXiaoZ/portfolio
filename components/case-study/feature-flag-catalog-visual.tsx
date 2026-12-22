@@ -64,7 +64,7 @@ export function FeatureFlagCatalogVisual() {
                 Experiment, treatment options, and default value
               </p>
               <code className="mt-2 block text-[0.6875rem] text-[#168465] [overflow-wrap:anywhere] dark:text-[#71d9b7]">
-                {'"Control" | "Compact" | "Expanded"'}
+                {'"A" | "B"'}
               </code>
             </li>
           </ul>

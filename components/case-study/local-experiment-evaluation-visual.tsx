@@ -55,7 +55,7 @@ export function LocalExperimentEvaluationVisual() {
               Treatment assignment
             </p>
             <code className="mt-2 block text-[0.6875rem] text-[#168465] dark:text-[#71d9b7]">
-              &quot;Compact&quot;
+              &quot;A&quot;
             </code>
           </div>
         </div>
