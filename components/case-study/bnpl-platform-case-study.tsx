@@ -6,6 +6,7 @@ import {
   ProductFlowsVisual,
 } from '@/components/case-study/bnpl-launch-visuals';
 import { BnplLifecycleStages } from '@/components/case-study/bnpl-lifecycle-stages';
+import { CodeSyntax } from '@/components/case-study/code-syntax';
 
 const sharedContextExample = `const BNPLContext = createContext(null);
 
@@ -343,10 +344,12 @@ function CodeExample({
     <pre
       aria-describedby={descriptionId}
       aria-label={label}
-      className="mt-5 overflow-x-auto rounded-[18px] bg-[#f3f5ef] p-5 text-xs leading-6 text-[#30312d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#657800] dark:bg-[#20221d] dark:text-[#dedfd8] dark:focus-visible:outline-[#c6ec39]"
+      className="mt-5 overflow-x-auto rounded-xl border border-neutral-200 bg-[#f5f5f5] p-5 font-mono text-xs leading-6 text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#657800] dark:border-neutral-700 dark:bg-[#1e1e1e] dark:text-[#d4d4d4] dark:focus-visible:outline-[#c6ec39]"
       tabIndex={0}
     >
-      <code>{children}</code>
+      <code>
+        <CodeSyntax language="tsx">{children}</CodeSyntax>
+      </code>
     </pre>
   );
 }

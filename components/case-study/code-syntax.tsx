@@ -4,19 +4,25 @@ import {
   type ThemedTokenWithVariants,
 } from 'shiki/core';
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+import tsx from 'shiki/langs/tsx.mjs';
 import typescript from 'shiki/langs/typescript.mjs';
 import darkPlus from 'shiki/themes/dark-plus.mjs';
 import lightPlus from 'shiki/themes/light-plus.mjs';
 
 const highlighter = createHighlighterCore({
-  langs: [typescript],
+  langs: [typescript, tsx],
   themes: [lightPlus, darkPlus],
   engine: createJavaScriptRegexEngine(),
 });
 
-export async function highlightTypeScript(source: string) {
+type CodeLanguage = 'typescript' | 'tsx';
+
+export async function highlightTypeScript(
+  source: string,
+  language: CodeLanguage = 'typescript',
+) {
   return (await highlighter).codeToTokensWithThemes(source, {
-    lang: 'typescript',
+    lang: language,
     themes: { light: 'light-plus', dark: 'dark-plus' },
   });
 }
@@ -38,8 +44,14 @@ export function CodeTokens({ tokens }: { tokens: ThemedTokenWithVariants[] }) {
   ));
 }
 
-export async function CodeSyntax({ children }: { children: string }) {
-  const lines = await highlightTypeScript(children);
+export async function CodeSyntax({
+  children,
+  language = 'typescript',
+}: {
+  children: string;
+  language?: CodeLanguage;
+}) {
+  const lines = await highlightTypeScript(children, language);
 
   return lines.map((tokens, index) => (
     <Fragment key={index}>
